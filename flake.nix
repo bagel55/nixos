@@ -6,9 +6,12 @@
     # master is 26.11 until home-manager cuts release-26.11; switch to that once it exists
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    # declarative Flatpak apps (modules/flatpak.nix)
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, ... }:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nix-flatpak, ... }:
     let
       system = "x86_64-linux";
       unstable = import nixpkgs-unstable { inherit system; config.allowUnfree = true; };
@@ -23,6 +26,7 @@
           ./modules/hosts/${host}/hardware-configuration.nix
           ./modules/hosts/${host}/driver-configuration.nix
 
+          nix-flatpak.nixosModules.nix-flatpak
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
