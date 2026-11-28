@@ -10,6 +10,7 @@
       { package = appindicator; }
       { package = blur-my-shell; }
       { package = just-perfection; }
+      { package = hide-top-bar; } # hides the panel outside the overview (Just Perfection's version leaves it unclickable)
       { package = tiling-shell; }
     ];
   };
@@ -23,6 +24,14 @@
 
     "org/gnome/desktop/wm/preferences" = {
       titlebar-font = "TeX Gyre Heros Bold 12";
+    };
+
+    # Panel: only in the overview. Hide Top Bar does the hiding, so Just Perfection keeps it "on".
+    "org/gnome/shell/extensions/just-perfection".panel = true;
+    "org/gnome/shell/extensions/hidetopbar" = {
+      enable-intellihide = false; # stay hidden even when no window overlaps it
+      mouse-sensitive = false;    # don't pop out when the mouse hits the top edge
+      show-in-overview = true;
     };
   };
 }
