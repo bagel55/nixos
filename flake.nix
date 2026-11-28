@@ -9,9 +9,13 @@
 
     # declarative Flatpak apps (modules/flatpak.nix)
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+
+    # the Nitronic desktop (modules/desktopEnvironments/nitronic.nix)
+    nitronic.url = "github:bagel55/nitronic";
+    nitronic.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nix-flatpak, ... }:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nix-flatpak, nitronic, ... }:
     let
       system = "x86_64-linux";
       unstable = import nixpkgs-unstable { inherit system; config.allowUnfree = true; };
@@ -27,6 +31,7 @@
           ./modules/hosts/${host}/driver-configuration.nix
 
           nix-flatpak.nixosModules.nix-flatpak
+          nitronic.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

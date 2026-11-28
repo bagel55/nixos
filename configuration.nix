@@ -2,7 +2,8 @@
 imports =[
   ./modules/system.nix
   ./modules/env.nix
-  ./modules/desktopEnvironments/gnome.nix
+  ./modules/desktopEnvironments/nitronic.nix
+  #./modules/desktopEnvironments/gnome.nix
   ./modules/flatpak.nix
   #./modules/desktopEnvironments/cosmic.nix
   #./modules/desktopEnvironments/plasma.nix
