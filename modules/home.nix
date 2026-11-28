@@ -3,10 +3,12 @@
   imports = [
     ./home/terminal.nix # Alacritty
     ./home/shell.nix    # zsh, Powerlevel10k, tmux, direnv
-    ./home/gnome.nix    # extensions, fonts
+    #./home/gnome.nix   # GNOME extensions, dconf (only while on GNOME)
     ./home/mangohud.nix # Right Shift + F12 cycles presets
     ./home/cleanup.nix  # XDG dotfile moves + inactive desktop leftovers
   ];
+
+  fonts.fontconfig.enable = true;
 
   # home-manager itself
   home.enableNixpkgsReleaseCheck = false;

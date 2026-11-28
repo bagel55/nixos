@@ -1,22 +1,33 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, ... }:{
+# enable cosmic
   services.desktopManager.cosmic.enable = true;
   services.displayManager.cosmic-greeter.enable = true;
 
-  services.desktopManager.cosmic.xwayland.enable = true;
-
-  # Exclude packages you don’t want
+# no default apps: everything wanted is listed below (like core-apps = false on GNOME)
+# cosmic-files is a core package and can't be excluded
   environment.cosmic.excludePackages = with pkgs; [
-    # Examples of things people commonly remove:
-    # cosmic-edit          # text editor
-    # cosmic-files         # file manager (careful – can break session if removed alone)
-    # cosmic-term          # terminal
-    # cosmic-player        # media player
-    # cosmic-store         # app store (only useful if you use Flatpak)
-    # cosmic-wallpapers
+    cosmic-edit
+    cosmic-monitor
+    cosmic-player
+    cosmic-reader
+    cosmic-screenshot
+    cosmic-store
+    cosmic-term
+    cosmic-viewer
+    orca
   ];
 
-  # Extra packages you actually want
+# packages
   environment.systemPackages = with pkgs; [
+  # Cosmic Suite
+    cosmic-edit # text editor
+    cosmic-viewer # images
+    cosmic-player # videos
     cosmic-screenshot
+    cosmic-ext-calculator
+    cosmic-ext-tweaks
+
+  # Utilities
+    qdirstat # disk analyser
   ];
 }

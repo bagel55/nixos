@@ -1,8 +1,8 @@
 { pkgs, ... }:
 let
-  # Shared rebuild step: rebuild this machine (flake output = hostname),
-  # hide routine noise from nixos-rebuild / os-prober, then list what changed.
-  rebuild = ''
+  # Shared rebuild step: rebuild this machine (flake output = hostname) with
+  # `nixos-rebuild <action>`, hide routine noise, then list what changed.
+  rebuildWith = action: ''
     repo=/etc/nixos
     host=$(cat /proc/sys/kernel/hostname)
     old=$(readlink -f /run/current-system)
@@ -12,7 +12,7 @@ let
 
     echo ":: Rebuilding $host"
     set +o errexit
-    sudo nixos-rebuild switch --flake "$repo#$host" 2>&1 | grep --line-buffered -vE "$noise"
+    sudo nixos-rebuild ${action} --flake "$repo#$host" 2>&1 | grep --line-buffered -vE "$noise"
     status=''${PIPESTATUS[0]}
     set -o errexit
     if [ "$status" -ne 0 ]; then
@@ -21,7 +21,16 @@ let
     fi
 
     echo ":: What changed"
-    nvd diff "$old" /run/current-system | grep -vE '^(<<<|>>>) ' || true
+    nvd diff "$old" ${if action == "boot" then "/nix/var/nix/profiles/system" else "/run/current-system"} | grep -vE '^(<<<|>>>) ' || true
+  '';
+  rebuild = rebuildWith "switch";
+
+  pullAndUpdate = ''
+    echo ":: Pulling config from GitHub"
+    sudo git -C /etc/nixos pull --rebase --quiet
+
+    echo ":: Updating flake inputs"
+    sudo nix flake update --flake /etc/nixos
   '';
 
   # `update` from any directory: pull config, update flake inputs, rebuild.
@@ -30,13 +39,23 @@ let
     name = "update";
     runtimeInputs = with pkgs; [ git nix nixos-rebuild nvd gnugrep ];
     text = ''
-      echo ":: Pulling config from GitHub"
-      sudo git -C /etc/nixos pull --rebase --quiet
-
-      echo ":: Updating flake inputs"
-      sudo nix flake update --flake /etc/nixos
-
+      ${pullAndUpdate}
       ${rebuild}
+    '';
+  };
+
+  # `update-boot`: same as `update`, but the new system only takes over on the
+  # next reboot (for desktop switches and other changes that shouldn't go live
+  # under a running session). Activation doesn't run until then, so push the
+  # new flake.lock now instead of waiting for it.
+  update-boot = pkgs.writeShellApplication {
+    name = "update-boot";
+    runtimeInputs = with pkgs; [ git nix nixos-rebuild nvd gnugrep ];
+    text = ''
+      ${pullAndUpdate}
+      ${rebuildWith "boot"}
+      sudo systemctl start git-push-on-rebuild.service || true
+      echo ":: Reboot to apply"
     '';
   };
 
@@ -49,5 +68,5 @@ let
   };
 in
 {
-  environment.systemPackages = [ update upgrade ];
+  environment.systemPackages = [ update update-boot upgrade ];
 }

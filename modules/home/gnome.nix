@@ -1,8 +1,6 @@
-# GNOME: extensions and fonts (the fonts themselves are installed in system.nix)
+# GNOME: extensions and font/dconf settings (the fonts themselves are installed in system.nix)
 { pkgs, ... }:
 {
-  fonts.fontconfig.enable = true;
-
   # installs the extensions and enables them (also writes enabled-extensions)
   programs.gnome-shell = {
     enable = true;
