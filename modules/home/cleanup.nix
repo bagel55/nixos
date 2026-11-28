@@ -45,7 +45,8 @@ let
   # NixOS options are enabled. Shared stuff (dconf, gtk-3.0/4.0, mimeapps) is never touched.
   desktops = {
     gnome = {
-      options = [ "services.desktopManager.gnome.enable" ];
+      # Nitronic still uses GNOME's folders
+      options = [ "services.desktopManager.gnome.enable" "services.desktopManager.nitronic.enable" ];
       files = [
         ".config/gnome-session" ".local/share/gnome-shell" ".local/share/gnome-settings-daemon"
         ".local/share/gnome-control-center" ".cache/gnome-*" ".cache/tracker3" ".local/share/tracker"
