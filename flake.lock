@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "nitronic": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795901568,
+        "narHash": "sha256-cJnLlGCZdxbi0s07JvWfLaZpq8gNm7op+r6m+qxNlUg=",
+        "owner": "bagel55",
+        "repo": "nitronic",
+        "rev": "52f2af94ac5eaada94ec7477545de1c4d4844a3c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bagel55",
+        "repo": "nitronic",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1790428548,
@@ -71,6 +91,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "nitronic": "nitronic",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable"
