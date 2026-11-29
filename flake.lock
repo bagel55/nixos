@@ -25,18 +25,17 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795917684,
-        "narHash": "sha256-5C05jgXNl1u3015q8lzbYgmzjLAXh0x+yDXAGdMIA/0=",
+        "lastModified": 1795916275,
+        "narHash": "sha256-rNJmN7wwITbf8cKhDNejtCFLwrh5kHV7VUdw0jqqMwo=",
         "owner": "bagel55",
         "repo": "nitronic",
-        "rev": "85075b0be21c73a5a5af60a9c5ce7c28faa90be6",
+        "rev": "b93853a1e2629494ffd5a57b3ff6e53fa1e3e787",
         "type": "github"
       },
       "original": {
         "owner": "bagel55",
         "repo": "nitronic",
-        "type": "github",
-        "ref": "stable"
+        "type": "github"
       }
     },
     "nix-flatpak": {
