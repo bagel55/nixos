@@ -22,16 +22,14 @@
     },
     "nitronic": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795914856,
-        "narHash": "sha256-48EuQxtqQIG460a3n2wfBId9mqef7ehxvNCn/f+3RUc=",
+        "lastModified": 1795916275,
+        "narHash": "sha256-rNJmN7wwITbf8cKhDNejtCFLwrh5kHV7VUdw0jqqMwo=",
         "owner": "bagel55",
         "repo": "nitronic",
-        "rev": "1739d18b374dbcfcf0d6e003ec21da36bf9dca68",
+        "rev": "b93853a1e2629494ffd5a57b3ff6e53fa1e3e787",
         "type": "github"
       },
       "original": {
@@ -88,12 +86,28 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1795832974,
+        "narHash": "sha256-XN5NAtLERsuB/F5DWyeUxpxILlFEHbNSUaBYOIzRJp4=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "8ce6465c7afa9179ae4f6d785e1f06dc1a5a6862",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "nitronic": "nitronic",
         "nix-flatpak": "nix-flatpak",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable"
       }
     }
