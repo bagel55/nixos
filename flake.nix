@@ -10,8 +10,9 @@
     # declarative Flatpak apps (modules/flatpak.nix)
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
-    # the Nitronic desktop (modules/desktopEnvironments/nitronic.nix)
-    nitronic.url = "github:bagel55/nitronic";
+    # the Nitronic desktop (modules/desktopEnvironments/nitronic.nix). Follows the `stable`
+    # tag, which moves only after a build has been tried here; `update --main` tries main.
+    nitronic.url = "github:bagel55/nitronic/stable";
   };
 
   outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nix-flatpak, nitronic, ... }:

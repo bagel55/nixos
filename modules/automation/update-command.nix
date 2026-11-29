@@ -12,7 +12,7 @@ let
 
     echo ":: Rebuilding $host"
     set +o errexit
-    sudo nixos-rebuild ${action} --flake "$repo#$host" 2>&1 | grep --line-buffered -vE "$noise"
+    sudo nixos-rebuild ${action} --flake "$repo#$host" "''${extra[@]}" 2>&1 | grep --line-buffered -vE "$noise"
     status=''${PIPESTATUS[0]}
     set -o errexit
     if [ "$status" -ne 0 ]; then
@@ -24,6 +24,19 @@ let
     nvd diff "$old" ${if action == "boot" then "/nix/var/nix/profiles/system" else "/run/current-system"} | grep -vE '^(<<<|>>>) ' || true
   '';
   rebuild = rebuildWith "switch";
+
+  # `--main`: build Nitronic from its main branch instead of the `stable` tag, to try a
+  # new build before it's marked stable. flake.lock keeps pointing at stable.
+  parseArgs = ''
+    extra=()
+    for arg in "$@"; do
+      case "$arg" in
+        --main) extra=(--override-input nitronic github:bagel55/nitronic)
+                echo ":: Using Nitronic from main (not stable)" ;;
+        *) echo "unknown option: $arg (only --main)"; exit 2 ;;
+      esac
+    done
+  '';
 
   pullAndUpdate = ''
     echo ":: Pulling config from GitHub"
@@ -39,6 +52,7 @@ let
     name = "update";
     runtimeInputs = with pkgs; [ git nix nixos-rebuild nvd gnugrep ];
     text = ''
+      ${parseArgs}
       ${pullAndUpdate}
       ${rebuild}
     '';
@@ -52,6 +66,7 @@ let
     name = "update-boot";
     runtimeInputs = with pkgs; [ git nix nixos-rebuild nvd gnugrep ];
     text = ''
+      ${parseArgs}
       ${pullAndUpdate}
       ${rebuildWith "boot"}
       sudo systemctl start git-push-on-rebuild.service || true
@@ -64,7 +79,10 @@ let
   upgrade = pkgs.writeShellApplication {
     name = "upgrade";
     runtimeInputs = with pkgs; [ nixos-rebuild nvd gnugrep ];
-    text = rebuild;
+    text = ''
+      ${parseArgs}
+      ${rebuild}
+    '';
   };
 in
 {
