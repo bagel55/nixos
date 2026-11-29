@@ -12,7 +12,6 @@
 
     # the Nitronic desktop (modules/desktopEnvironments/nitronic.nix)
     nitronic.url = "github:bagel55/nitronic";
-    nitronic.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nix-flatpak, nitronic, ... }:
