@@ -18,7 +18,10 @@
 
   # Standard XDG dirs/env vars; run `xdg-ninja` to audit dotfile clutter in ~
   xdg.enable = true;
-  home.packages = [ pkgs.xdg-ninja ];
+  home.packages = [
+    pkgs.xdg-ninja
+    pkgs.claude-code # Claude Code CLI (`claude`)
+  ];
 
   home.stateVersion = "25.11";
 }
