@@ -1,0 +1,36 @@
+{
+  "autoCompactWindow": 500000,
+  "permissions": {
+    "deny": [
+      "mcp__claude-code-remote__create_environment",
+      "mcp__claude-code-remote__switch_environment",
+      "mcp__claude-code-remote__watch_url",
+      "mcp__claude-code-remote__unwatch_url",
+      "mcp__claude-code-remote__unarchive_session",
+      "mcp__claude-code-remote__set_session_tags",
+      "mcp__claude-code-remote__send_later",
+      "mcp__Claude_Docs",
+      "ShowOnboardingRolePicker",
+      "SuggestPluginInstall",
+      "SuggestSkills",
+      "SearchPlugins",
+      "EnterWorktree",
+      "ExitWorktree"
+    ]
+  },
+  "skillOverrides": {
+    "claude-api": "off",
+    "keybindings-help": "off",
+    "fewer-permission-prompts": "off",
+    "init": "off",
+    "plugin-authoring": "off",
+    "session-start-hook": "off",
+    "dataviz": "off",
+    "update-config": "name-only",
+    "code-review": "name-only",
+    "simplify": "name-only",
+    "security-review": "name-only",
+    "run": "name-only",
+    "loop": "name-only"
+  }
+}
