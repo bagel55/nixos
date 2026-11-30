@@ -12,7 +12,6 @@
 # packages (same as gnome.nix until Nitronic has its own apps)
   environment.systemPackages = with pkgs; [
   # Gnome apps
-    gnome-shell-extensions
     gnome-tweaks
     gnome-themes-extra
     gnome-disk-utility
