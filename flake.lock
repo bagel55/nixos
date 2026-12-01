@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796088353,
-        "narHash": "sha256-I6OnZDVM/UJ+PFIlc4spSJHRxrSc6IIXRMemvMAxJwY=",
+        "lastModified": 1796088551,
+        "narHash": "sha256-md6tcaojYch2YGvdEc0MD/y9WU0EzRHvB8unQhCIq9g=",
         "owner": "bagel55",
         "repo": "nitronic",
-        "rev": "814a78bf53c7f9bed9a18f5da9d71c72993a6dc0",
+        "rev": "5bdb0909f72e5fd06db78607bc3f174322e354ee",
         "type": "github"
       },
       "original": {
@@ -74,11 +74,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796045536,
-        "narHash": "sha256-LjJzdIGsktKgdt+sicjhReWSMely5P0zKJkXDVHsRrY=",
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "cd05d7df697f3d156a9136ba8dbff32930a90d68",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
         "type": "github"
       },
       "original": {
