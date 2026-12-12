@@ -102,7 +102,8 @@ in
 
       ### Behaviour
       fps_limit_method = "early";
-      vsync = true;
+      vsync = 3; # FIFO (vsync on); MangoHud reads `true` as 1, which is vsync off for Vulkan
+      gl_vsync = 1; # same for OpenGL apps run through the mangohud wrapper
 
       ### Colour cues (apply to every preset)
       fps_color_change = true;
