@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797283505,
-        "narHash": "sha256-WHYS2PjYK2FRRAJOYgbwuM8v0AwaBRkQzhAKn/TCUmQ=",
+        "lastModified": 1797485285,
+        "narHash": "sha256-qRbLLaY/W4m4Rj3Sf8NgaBZMKUrVsKMgHoKaUD5hHco=",
         "owner": "bagel55",
         "repo": "nitronic",
-        "rev": "8572139ab1adc2d59e409b30d5bffd5050eec6f4",
+        "rev": "89c73142803d65b3cbc7a285078a057c24160db6",
         "type": "github"
       },
       "original": {
