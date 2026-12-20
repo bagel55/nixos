@@ -104,6 +104,10 @@ in
       fps_limit_method = "early";
       vsync = 3; # FIFO (vsync on); MangoHud reads `true` as 1, which is vsync off for Vulkan
       gl_vsync = 1; # same for OpenGL apps run through the mangohud wrapper
+      # Not in the Unity editor: each of its panes is a Vulkan swapchain, and
+      # hooking them all (forced vsync on each) makes the whole editor flicker
+      # and stall. Games built with Unity have their own names and keep it.
+      blacklist = "Unity";
 
       ### Colour cues (apply to every preset)
       fps_color_change = true;

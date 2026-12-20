@@ -66,7 +66,8 @@ programs.gamemode = {
   };
 };
 
-# MangoHud in every Vulkan/OpenGL app (Steam, non-Steam games, Unity, ...).
+# MangoHud in every Vulkan/OpenGL app (Steam, non-Steam games, Unity games, ...)
+# except the Unity editor (blacklist in home/mangohud.nix).
 # Config lives in home.nix; no_display = true keeps it hidden until
 # toggled (Right Shift + F12).
 environment.sessionVariables = {
