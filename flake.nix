@@ -13,9 +13,12 @@
     # the Nitronic desktop (modules/desktopEnvironments/nitronic.nix)
     nitronic.url = "github:bagel55/nitronic";
     nitronic.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Claude Desktop, from Anthropic's official .deb (enabled in modules/env.nix)
+    claude-desktop.url = "github:danielbodart/claude-desktop";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nix-flatpak, nitronic, ... }:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nix-flatpak, nitronic, claude-desktop, ... }:
     let
       system = "x86_64-linux";
       unstable = import nixpkgs-unstable { inherit system; config.allowUnfree = true; };
@@ -32,6 +35,7 @@
 
           nix-flatpak.nixosModules.nix-flatpak
           nitronic.nixosModules.default
+          claude-desktop.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

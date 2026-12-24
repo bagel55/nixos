@@ -75,6 +75,12 @@ environment.sessionVariables = {
   MANGOHUD_DLSYM = "1";
 };
 
+# Claude Desktop
+programs.claude-desktop = {
+  enable = true;
+  cowork.enable = true;
+};
+
 # steam
 programs.steam = {
   enable = true;
