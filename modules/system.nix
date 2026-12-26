@@ -54,6 +54,9 @@
     binfmt = true;
   };
 
+# SSH
+services.openssh.enable = true
+
 # dconf
   programs.dconf.enable = true;
 
