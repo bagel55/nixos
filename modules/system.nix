@@ -55,7 +55,7 @@
   };
 
 # SSH
-services.openssh.enable = true
+services.openssh.enable = true;
 
 # dconf
   programs.dconf.enable = true;
